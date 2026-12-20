@@ -3,8 +3,8 @@
 ISE201 Web Teknolojileri dersi dönem ödevi · Sakarya Üniversitesi · 2026-2027 Güz
 
 - **Ad Soyad:** Mansur Zhabrailov
-- **Site (GitHub Pages):** https://USERNAME.github.io/webtek-ilan-panosu/
-- **Depo:** https://github.com/USERNAME/webtek-ilan-panosu
+- **Site (GitHub Pages):** https://jabraillovv.github.io/webtek-ilan-panosu/
+- **Depo:** https://github.com/jabraillovv/webtek-ilan-panosu
 
 Bölüme gelen staj ve iş ilanlarını tek sayfada gösteren bir site. İlanlar alana göre süzülebiliyor,
 pozisyon ya da firma adına göre aranabiliyor, ilgilenilen ilanlar "Başvuracaklarım" listesine
