@@ -274,3 +274,32 @@ button {
   color: var(--soluk);
   font-size: 0.9rem;
 }
+
+/* ---------- Süzgeç ve arama (Adım 6) ---------- */
+
+.denetimler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk);
+  margin-top: 1rem;
+}
+
+.denetim {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px;
+}
+
+.denetim label {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.denetim input,
+.denetim select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background: var(--yuzey);
+  color: var(--metin);
+}
