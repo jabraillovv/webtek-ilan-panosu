@@ -303,3 +303,45 @@ button {
   background: var(--yuzey);
   color: var(--metin);
 }
+
+/* ---------- Başvuracaklarım (Adım 7) ---------- */
+
+.bolum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+#liste-sayisi {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--ana-acik);
+  color: var(--ana-koyu);
+  font-weight: 600;
+}
+
+.basvur {
+  align-self: flex-start;
+  margin-top: auto; /* düğmeyi kartın altına iter */
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--ana);
+  border-radius: var(--kose);
+  background: var(--yuzey);
+  color: var(--ana);
+  font-weight: 600;
+}
+
+.basvur:hover {
+  background: var(--ana-acik);
+}
+
+.kart.listede {
+  background: var(--ana-acik);
+}
+
+.kart.listede .basvur {
+  background: var(--ana);
+  color: #fff;
+}

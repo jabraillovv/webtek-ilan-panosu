@@ -6,7 +6,30 @@ const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
+const ANAHTAR = "basvuracaklarim"; // localStorage anahtarı
+
 let ilanlar = [];
+let listem = listeyiOku(); // başvurulacak ilanların id'leri, örnek: [2, 7]
+
+// localStorage'daki listeyi okur. Kayıt yoksa ya da bozuksa boş dizi döner.
+function listeyiOku() {
+  try {
+    const kayit = JSON.parse(localStorage.getItem(ANAHTAR));
+    return Array.isArray(kayit) ? kayit : [];
+  } catch {
+    return [];
+  }
+}
+
+// Listeyi localStorage'a metin (JSON) olarak yazar ve sayacı günceller.
+function listeyiYaz() {
+  localStorage.setItem(ANAHTAR, JSON.stringify(listem));
+  sayaciGuncelle();
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${listem.length}`;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +56,16 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const listede = listem.includes(ilan.id);
+  li.classList.toggle("listede", listede);
+
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.id = ilan.id;
+  dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -62,8 +94,29 @@ function suz() {
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 
+// Olay delegasyonu: kartlardaki bütün .basvur düğmeleri için #ilanlar üzerinde tek dinleyici.
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return; // düğme dışında bir yere tıklandı
+
+  // dataset ile okunan değer metindir ("2"); JSON'daki id ise sayıdır (2).
+  const id = Number(dugme.dataset.id);
+
+  if (listem.includes(id)) {
+    listem = listem.filter((x) => x !== id); // listeden çıkar
+  } else {
+    listem.push(id); // listeye ekle
+  }
+  listeyiYaz();
+
+  const listede = listem.includes(id);
+  dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
+  dugme.closest(".kart").classList.toggle("listede", listede);
+});
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
+  sayaciGuncelle();
   try {
     const yanit = await fetch(ADRES);
 
