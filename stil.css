@@ -1,0 +1,234 @@
+:root {
+  --ton: 215; /* kendi tonum */
+  --ana: hsl(var(--ton) 60% 35%);
+
+  /* Ana tondan türeyen diğer renkler */
+  --ana-koyu: hsl(var(--ton) 60% 25%);
+  --ana-acik: hsl(var(--ton) 60% 94%);
+  --zemin: hsl(var(--ton) 30% 97%);
+  --yuzey: #ffffff;
+  --metin: hsl(var(--ton) 25% 15%);
+  --soluk: hsl(var(--ton) 12% 40%);
+  --cizgi: hsl(var(--ton) 20% 85%);
+  --hata: hsl(0 65% 42%);
+  --basari: hsl(145 55% 28%);
+
+  --kose: 8px;
+  --bosluk: 1rem;
+}
+
+/* ---------- Genel ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--metin);
+  background: var(--zemin);
+}
+
+a {
+  color: var(--ana);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h2 {
+  color: var(--ana);
+  margin: 0;
+}
+
+.kap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--bosluk);
+}
+
+/* ---------- Üst bölüm (header) ---------- */
+
+.site-ust {
+  background: var(--ana);
+  color: #fff;
+  padding: var(--bosluk) 0;
+}
+
+.site-ust .kap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-ust h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.site-ust nav ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-ust nav a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--kose);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-ust nav a:hover,
+.site-ust nav a:focus-visible {
+  background: var(--ana-koyu);
+}
+
+/* ---------- Bölümler ---------- */
+
+main section {
+  padding: 2rem 0;
+  scroll-margin-top: 1rem;
+}
+
+main section + section {
+  border-top: 1px solid var(--cizgi);
+}
+
+/* ---------- Durum iletisi (#durum) ---------- */
+
+#durum {
+  margin: 1rem 0;
+  color: var(--soluk);
+}
+
+#durum[data-durum="yukleniyor"] {
+  font-style: italic;
+}
+
+#durum[data-durum="bos"] {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--cizgi);
+  border-radius: var(--kose);
+  background: var(--yuzey);
+}
+
+#durum[data-durum="hata"] {
+  padding: 0.75rem 1rem;
+  border-radius: var(--kose);
+  color: var(--hata);
+  background: hsl(0 70% 96%);
+  font-weight: 600;
+}
+
+/* ---------- Başvuru formu ---------- */
+
+#basvuru {
+  max-width: 640px;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+}
+
+.alan-grubu {
+  margin-bottom: 1rem;
+}
+
+.alan-grubu label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+.alan-grubu input,
+.alan-grubu select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background: var(--yuzey);
+  color: var(--metin);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid hsl(var(--ton) 60% 70%);
+  outline-offset: 1px;
+}
+
+/* Kullanıcı alana dokunduktan sonra kurala uymuyorsa kenarlık kırmızı olur */
+.alan-grubu input:user-invalid,
+.alan-grubu select:user-invalid {
+  border-color: var(--hata);
+}
+
+.onay-grubu {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.onay-grubu input {
+  margin-top: 0.3rem;
+  accent-color: var(--ana);
+}
+
+button {
+  cursor: pointer;
+}
+
+#basvuru button[type="submit"] {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: var(--kose);
+  background: var(--ana);
+  color: #fff;
+  font-weight: 600;
+}
+
+#basvuru button[type="submit"]:hover {
+  background: var(--ana-koyu);
+}
+
+#basvuru-ileti {
+  color: var(--basari);
+  font-weight: 600;
+}
+
+/* ---------- Alt bölüm (footer) ---------- */
+
+.site-alt {
+  padding: 1rem 0;
+  background: var(--ana-koyu);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.site-alt p {
+  margin: 0;
+}
